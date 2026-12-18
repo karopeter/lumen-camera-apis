@@ -20,4 +20,8 @@ export class CloudinaryService {
         .end(file.buffer),
     );
   }
+
+  deleteFile(publicId: string) {
+    return cloudinary.uploader.destroy(publicId);
+  }
 }

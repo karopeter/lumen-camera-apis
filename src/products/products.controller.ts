@@ -2,6 +2,8 @@ import {
  Controller, 
  Get, 
  Post, 
+ Patch,
+ Delete,
  Param, 
  UseGuards,
  UseInterceptors, 
@@ -18,6 +20,7 @@ import { Roles } from '../auth/decorator/roles.decorator.js';
 import { JwtGuard } from '../auth/guard/jwt.guard.js';
 import { RolesGuard } from '../auth/guard/roles.guard.js';
 import { CreateProductDto } from './dto/create-product.dto.js';
+import { UpdateProductDto } from './dto/update-product.dto.js';
 import { ProductsService } from './products.service.js';
 
 
@@ -54,5 +57,20 @@ export class ProductsController {
       ] })) file: Express.Multer.File,
     ) {
       return this.products.addImage(id, file);
+    }
+
+    @UseGuards(JwtGuard, RolesGuard) @Roles(Role.ADMIN) @Patch(':id')
+    update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateProductDto) {
+      return this.products.update(id, dto);
+    }
+
+    @UseGuards(JwtGuard, RolesGuard) @Roles(Role.ADMIN) @Delete(':id')
+    remove(@Param('id', ParseIntPipe) id: number) {
+      return this.products.remove(id);
+    }
+
+    @UseGuards(JwtGuard, RolesGuard) @Roles(Role.ADMIN) @Delete(':id/images/:imageId')
+    removeImage(@Param('id', ParseIntPipe) id: number, @Param('imageId', ParseIntPipe) imageId: number)  {
+     return this.products.removeImage(id, imageId);
     }
 }

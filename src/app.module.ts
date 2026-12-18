@@ -10,6 +10,7 @@ import { ProductsModule } from './products/products.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { AllExceptionsFilter } from "./common/filters/all-exceptions.filter.js";
 import { LoggingInterceptor } from './common/interceptors/logging.interceptor.js';
+import { AdminModule } from './admin/admin.module.js';
 
 @Module({
   imports: [
@@ -17,7 +18,7 @@ import { LoggingInterceptor } from './common/interceptors/logging.interceptor.js
     CloudinaryModule, 
     PrismaModule, 
     ProductsModule, 
-    AuthModule
+    AuthModule, AdminModule
   ],
   controllers: [HealthController],
   providers: [
