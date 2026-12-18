@@ -1,0 +1,9 @@
+import { PrismaService } from '../prisma/prisma.service.js';
+export declare class HealthController {
+    private prisma;
+    constructor(prisma: PrismaService);
+    check(): Promise<{
+        status: string;
+        uptime: number;
+    }>;
+}

@@ -1,0 +1,6 @@
+import { ConfigService } from '@nestjs/config';
+import { UploadApiResponse } from 'cloudinary';
+export declare class CloudinaryService {
+    constructor(config: ConfigService);
+    upload(file: Express.Multer.File, folder?: string): Promise<UploadApiResponse>;
+}
