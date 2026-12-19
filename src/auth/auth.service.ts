@@ -39,7 +39,7 @@ export class AuthService {
         throw new ForbiddenException('Invalid credentials');
      }
      const { hash: _hash, ...user } = found;
-     return { acessToken: await this.signToken(user.id, user.email), user };
+     return { accessToken: await this.signToken(user.id, user.email), user };
   }
 
   private signToken(userId: number, email: string): Promise<string> {
