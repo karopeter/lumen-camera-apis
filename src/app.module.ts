@@ -11,6 +11,8 @@ import { AuthModule } from './auth/auth.module.js';
 import { AllExceptionsFilter } from "./common/filters/all-exceptions.filter.js";
 import { LoggingInterceptor } from './common/interceptors/logging.interceptor.js';
 import { AdminModule } from './admin/admin.module.js';
+import { NewsletterModule } from './newsletter/newsletter.module.js';
+import { CartModule } from './cart/cart.module.js';
 
 @Module({
   imports: [
@@ -18,7 +20,7 @@ import { AdminModule } from './admin/admin.module.js';
     CloudinaryModule, 
     PrismaModule, 
     ProductsModule, 
-    AuthModule, AdminModule
+    AuthModule, AdminModule, NewsletterModule, CartModule
   ],
   controllers: [HealthController],
   providers: [

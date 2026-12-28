@@ -1,4 +1,4 @@
-import { Controller, Get, UseGuards } from '@nestjs/common';
+import { Controller, Get, UseGuards, DefaultValuePipe, ParseIntPipe, Query} from '@nestjs/common';
 import { Role } from "../generated/prisma/client.js";
 import { Roles } from '../auth/decorator/roles.decorator.js';
 import { JwtGuard } from '../auth/guard/jwt.guard.js';
@@ -15,4 +15,9 @@ export class AdminController {
    stats() {
     return this.admin.stats();
    }
+
+  @Get('analytics')
+  analaytics(@Query('days', new DefaultValuePipe(30), ParseIntPipe) days: number) {
+    return this.admin.analytics(days)
+  }
 }

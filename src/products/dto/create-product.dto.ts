@@ -8,3 +8,5 @@ export class CreateProductDto {
   @IsOptional() @IsInt() @Min(0) comparePriceCents?: number;
   @IsInt() @Min(0) stock: number;
 }
+
+
