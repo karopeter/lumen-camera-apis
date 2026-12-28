@@ -91,6 +91,8 @@ model CartItem {
 model Subscriber {
   id        Int      @id @default(autoincrement())
   email     String   @unique
+  token     String   @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  active    Boolean  @default(true)
   createdAt DateTime @default(now())
 
   @@map("subscribers")
